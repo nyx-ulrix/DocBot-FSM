@@ -20,7 +20,7 @@ public class DocRelease : DocState
     public override void Execute()
     {
         //when c key is pressed
-        if (Input.GetKey(KeyCode.C))
+        if (Input.GetKeyDown(KeyCode.C))
         {
             //shows that the bot has been released
             Debug.Log("thank you for trusting us with repairs");

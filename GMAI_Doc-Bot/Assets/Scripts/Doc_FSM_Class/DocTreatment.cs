@@ -34,7 +34,7 @@ public class DocTreatment : DocState
     public override void Execute()
     {
         //if Y key is pressed
-        if (Input.GetKey(KeyCode.Y))
+        if (Input.GetKeyDown(KeyCode.Y))
         {
             //transitions to dismantle state
             m_Doc.ChangeState(m_Doc.s_Dismantle);
@@ -42,7 +42,7 @@ public class DocTreatment : DocState
         }
 
         //if N key is pressed
-        else if (Input.GetKey(KeyCode.N))
+        else if (Input.GetKeyDown(KeyCode.N))
         {
             //transition to dispose state
             m_Doc.ChangeState(m_Doc.s_Dispose);

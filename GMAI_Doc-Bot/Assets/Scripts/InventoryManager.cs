@@ -36,7 +36,7 @@ public class InventoryManager : MonoBehaviour
         //the other else if statements does the same thing but for different items
         else if (needed == "CPU")
         {
-            return Cam;
+            return CPU;
 
         }
 

@@ -21,7 +21,7 @@ public class DocDisposal : DocState
     public override void Execute()
     {
         //if the d key is pressed
-        if (Input.GetKey(KeyCode.D))
+        if (Input.GetKeyDown(KeyCode.D))
         {
             //shows that teh bot has been disposed
             Debug.Log("Bot has been disposed");

@@ -21,7 +21,7 @@ public class DocSelfTerminate : DocState
     public override void Execute()
     {
         //if the R key to restart 
-        if (Input.GetKey(KeyCode.R))
+        if (Input.GetKeyDown(KeyCode.R))
         {
             //transitions to Idle state
             m_Doc.ChangeState(m_Doc.s_Idle);

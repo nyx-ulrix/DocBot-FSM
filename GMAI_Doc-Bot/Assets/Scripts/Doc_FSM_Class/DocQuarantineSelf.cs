@@ -21,9 +21,9 @@ public class DocQuarantineSelf : DocState
 		if (rebootSuccessRate())
 		{
 			//shows that the reboot work
-			Debug.Log("QUARANTINE SELF...Trying to reboot... reboot successful");
-			//transition to idle state
-			m_Doc.ChangeState(m_Doc.s_Idle);
+			Debug.Log("QUARANTINE SELF...Trying to reboot... reboot successful, treating the virus");
+			//bot is clean again, so treat the patient (was: back to idle, which re-diagnosed the same patient every frame)
+			m_Doc.ChangeState(m_Doc.s_VirusTreatment);
 		}
 
 		else

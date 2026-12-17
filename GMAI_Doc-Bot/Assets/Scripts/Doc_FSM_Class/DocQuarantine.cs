@@ -33,7 +33,7 @@ public class DocQuarantine : DocState
         else if (m_Doc.patientManager.Patientlist[0].tag == "Outbreak")
         {
             //shows that the virus is contagious
-            Debug.Log("Diagnosis on virus... virus is non contagious");
+            Debug.Log("Diagnosis on virus... virus is contagious, quarantining self");
             //transition to quarantine self state
             m_Doc.ChangeState(m_Doc.s_QuarantineSelf);
         }

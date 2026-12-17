@@ -20,19 +20,21 @@ public class DocRestock : DocState
     public override void Execute()
     {
         //if Y is pressed
-        if (Input.GetKey(KeyCode.Y))
+        if (Input.GetKeyDown(KeyCode.Y))
         {
             //shows that the inventory is restocking
             Debug.Log("RESTOCKING");
             //restocks the item that isnt available by using what is on the tag of the current patient
             m_Doc.Inventory.Restock(m_Doc.patientManager.Patientlist[0].tag);
+            //the restocked part is used for this repair, the same as in the checking state
+            m_Doc.Inventory.UseComponent(m_Doc.patientManager.Patientlist[0].tag);
             //transitions to the treatment state
             m_Doc.ChangeState(m_Doc.s_Treatment);
 
         }
 
         //if N is pressed
-        else if (Input.GetKey(KeyCode.N))
+        else if (Input.GetKeyDown(KeyCode.N))
         {
             //shows that the restock didnt work
             Debug.Log("Unable to restock");
