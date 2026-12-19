@@ -52,13 +52,13 @@ The output goes to `webgl/` (`index.html`, `Build/*.br`, `TemplateData/`).
 
 ## Run the WebGL build locally
 
-Unity's Brotli files need `Content-Encoding: br`, and browsers only decode Brotli on `https://` or `localhost`. Unity's *Build And Run* handles this for you. Otherwise use a small server:
+Unity's loader requests the Brotli files by name (`Build/webgl.wasm.br` and so on), so the server has to send `Content-Encoding: br` with the inner MIME type. Browsers only decode Brotli on `https://` or `localhost`. Unity's *Build And Run* does this for you. From the repo root, the bundled zero-dependency server (Node.js) does too:
 
 ```powershell
-npx http-server webgl -p 8080 --brotli
+node tools/serve-webgl.js webgl 8080
 ```
 
-Then open <http://localhost:8080>. `http-server --brotli` serves `x.br` when it is asked for `x`. If your server doesn't, use any server that maps `*.br` to `Content-Encoding: br` with the right MIME type: `.wasm.br` → `application/wasm`, `.js.br` → `application/javascript`, `.data.br` → `application/octet-stream`.
+Then open <http://localhost:8080> and click the canvas so it gets keyboard focus. Any other server works if it maps `.wasm.br` → `application/wasm`, `.js.br` → `application/javascript` and `.data.br` → `application/octet-stream`, each with `Content-Encoding: br`.
 
 ## Record the demo
 

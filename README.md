@@ -11,7 +11,7 @@ A robot doctor that diagnoses, repairs, quarantines or scraps broken robots, dri
 | **AI technique** | Finite state machine, State pattern (no FSM library) |
 | **Target** | WebGL (Brotli), Windows editor |
 | **Origin** | Game AI module assignment, 2022 |
-| **Live demo** | pending, see [Deploying](#deploying) |
+| **Live demo** | WebGL build committed in `webgl/`; hosted by the deployer (link to follow) |
 
 ## Contents
 
@@ -40,7 +40,15 @@ Every decision is printed as a log line. An on-screen panel mirrors the log and 
 
 ## Demo
 
-> Screenshots and a screen recording of the WebGL build will go in `docs/media/` (`demo.mp4`, `demo.gif`). They need the WebGL build, which needs a Unity Editor install (see [Building and running](#building-and-running)).
+![DocBot FSM: patients sent in, prompts answered, states logged](docs/media/demo.gif)
+
+Full recording (40 s, WebGL build in Edge): [docs/media/demo.mp4](docs/media/demo.mp4). It shows a failed Motor repair being dismantled and disposed of, a failed virus treatment, an Outbreak that ends in self-termination and a restart, and a successful repair and collection.
+
+| Idle, stock 10 each | Failed repair → dismantle → dispose |
+|---|---|
+| ![](docs/media/idle.png) | ![](docs/media/dismantle.png) |
+| **Outbreak → quarantine self → reboot fails** | **Repair succeeds → collect** |
+| ![](docs/media/outbreak.png) | ![](docs/media/repair-collect.png) |
 
 ## How to play
 
@@ -162,11 +170,11 @@ My takeaway: the FSM was quicker to write and easier to debug for a short, linea
 & "C:\Program Files\Unity\Hub\Editor\2020.3.26f1\Editor\Unity.exe" -batchmode -quit -projectPath GMAI_Doc-Bot -executeMethod WebGLBuild.Build -logFile -
 ```
 
-Both write a Brotli-compressed build to `webgl/` at the repo root. To try it locally, serve that folder with a server that sends `Content-Encoding: br` for `.br` files (see [docs/GUIDE.md](docs/GUIDE.md#run-the-webgl-build-locally)).
+Both write a Brotli-compressed build to `webgl/` at the repo root. Commit it, since that is what gets deployed. To try it locally, serve that folder with a server that sends `Content-Encoding: br` for `.br` files (see [docs/GUIDE.md](docs/GUIDE.md#run-the-webgl-build-locally)).
 
 ## Deploying
 
-[`deploy/deployer.json`](deploy/deployer.json) describes the static WebGL site (type `webgl`, output `webgl/`) for Malcolm's self-hosted deployer. It starts the site on visit and shuts it down when idle. The build is committed because the deploy host has no Unity licence. There are no API keys or environment variables.
+[`deploy/deployer.json`](deploy/deployer.json) describes the static WebGL site (type `webgl`, output `webgl/`) for Malcolm's self-hosted deployer. It starts the site on visit and shuts it down when idle. The build (about 4 to 5 MB, Brotli) is committed in `webgl/` because the deploy host has no Unity licence. Rebuild and recommit it after changing the game. There are no API keys or environment variables.
 
 ## Documentation
 
