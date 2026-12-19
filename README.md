@@ -11,7 +11,7 @@ A robot doctor that diagnoses, repairs, quarantines or scraps broken robots, dri
 | **AI technique** | Finite state machine, State pattern (no FSM library) |
 | **Target** | WebGL (Brotli), Windows editor |
 | **Origin** | Game AI module assignment, 2022 |
-| **Live demo** | WebGL build committed in `webgl/`; hosted by the deployer (link to follow) |
+| **Live demo** | [https://docbot-fsm.liewjiaen.com](https://docbot-fsm.liewjiaen.com) (WebGL, desktop browser) |
 
 ## Contents
 
